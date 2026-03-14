@@ -1,0 +1,214 @@
+local TweenService = game:GetService("TweenService")
+local CoreGui = game:GetService("CoreGui")
+local Players = game:GetService("Players")
+
+local player = Players.LocalPlayer
+
+pcall(function()
+	CoreGui:FindFirstChild("kairoXRivals"):Destroy()
+end)
+
+local gui = Instance.new("ScreenGui",CoreGui)
+gui.Name = "kairoXRivals"
+
+-- notification
+local function notify(text)
+
+	local note = Instance.new("TextLabel")
+	note.Size = UDim2.new(0,250,0,40)
+	note.Position = UDim2.new(1,-260,1,-60)
+	note.BackgroundColor3 = Color3.fromRGB(30,30,30)
+	note.TextColor3 = Color3.new(1,1,1)
+	note.Font = Enum.Font.Gotham
+	note.TextSize = 14
+	note.Text = text
+	note.Parent = gui
+	Instance.new("UICorner",note)
+
+	TweenService:Create(note,TweenInfo.new(0.3),{
+		Position = UDim2.new(1,-260,1,-100)
+	}):Play()
+
+	task.wait(3)
+	note:Destroy()
+
+end
+
+-- main window
+local main = Instance.new("Frame")
+main.Size = UDim2.new(0,360,0,240)
+main.Position = UDim2.new(0.5,-180,0.5,-120)
+main.BackgroundColor3 = Color3.fromRGB(30,30,30)
+main.Parent = gui
+main.Active = true
+main.Draggable = true
+Instance.new("UICorner",main)
+
+local grad = Instance.new("UIGradient",main)
+grad.Color = ColorSequence.new{
+	ColorSequenceKeypoint.new(0,Color3.fromRGB(140,80,255)),
+	ColorSequenceKeypoint.new(1,Color3.fromRGB(0,180,255))
+}
+
+-- title
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1,0,0,35)
+title.BackgroundTransparency = 1
+title.Text = "kairoX Rivals"
+title.Font = Enum.Font.GothamBold
+title.TextScaled = true
+title.TextColor3 = Color3.new(1,1,1)
+title.Parent = main
+
+-- tab bar
+local tabBar = Instance.new("Frame")
+tabBar.Size = UDim2.new(1,0,0,30)
+tabBar.Position = UDim2.new(0,0,0,35)
+tabBar.BackgroundTransparency = 1
+tabBar.Parent = main
+
+-- content frame
+local content = Instance.new("Frame")
+content.Size = UDim2.new(1,-20,1,-75)
+content.Position = UDim2.new(0,10,0,65)
+content.BackgroundColor3 = Color3.fromRGB(25,25,25)
+content.Parent = main
+Instance.new("UICorner",content)
+
+local tabs = {"Closet Cheating","Credits","Discord"}
+local pages = {}
+local buttons = {}
+
+for i,name in ipairs(tabs) do
+
+	local button = Instance.new("TextButton")
+	button.Size = UDim2.new(0.33,0,1,0)
+	button.Position = UDim2.new((i-1)*0.33,0,0,0)
+	button.Text = name
+	button.Font = Enum.Font.Gotham
+	button.TextSize = 14
+	button.BackgroundColor3 = Color3.fromRGB(40,40,40)
+	button.TextColor3 = Color3.new(1,1,1)
+	button.Parent = tabBar
+	Instance.new("UICorner",button)
+
+	buttons[name] = button
+
+	local page = Instance.new("Frame")
+	page.Size = UDim2.new(1,0,1,0)
+	page.BackgroundTransparency = 1
+	page.Visible = false
+	page.Parent = content
+	pages[name] = page
+
+	button.MouseButton1Click:Connect(function()
+
+		for _,p in pairs(pages) do
+			p.Visible = false
+		end
+
+		for _,b in pairs(buttons) do
+			b.BackgroundColor3 = Color3.fromRGB(40,40,40)
+		end
+
+		page.Visible = true
+		button.BackgroundColor3 = Color3.fromRGB(140,80,255)
+
+	end)
+end
+
+pages["Closet Cheating"].Visible = true
+buttons["Closet Cheating"].BackgroundColor3 = Color3.fromRGB(140,80,255)
+
+-- closet cheating toggle
+local enabled = false
+
+local toggle = Instance.new("TextButton")
+toggle.Size = UDim2.new(0,220,0,40)
+toggle.Position = UDim2.new(0.5,-110,0.2,0)
+toggle.Text = "Closet Cheating Config : OFF"
+toggle.Font = Enum.Font.Gotham
+toggle.TextSize = 14
+toggle.BackgroundColor3 = Color3.fromRGB(60,60,60)
+toggle.TextColor3 = Color3.new(1,1,1)
+toggle.Parent = pages["Closet Cheating"]
+Instance.new("UICorner",toggle)
+
+toggle.MouseButton1Click:Connect(function()
+
+	enabled = not enabled
+
+	if enabled then
+		toggle.Text = "Closet Cheating Config : ON"
+		toggle.BackgroundColor3 = Color3.fromRGB(0,200,120)
+
+		player:Kick("Follow + Repost + Like — Wait 30 seconds to get whitelisted")
+
+	else
+		toggle.Text = "Closet Cheating Config : OFF"
+		toggle.BackgroundColor3 = Color3.fromRGB(60,60,60)
+	end
+
+end)
+
+-- credits
+local credit = Instance.new("TextLabel")
+credit.Size = UDim2.new(1,0,0,30)
+credit.Position = UDim2.new(0,0,0.4,0)
+credit.BackgroundTransparency = 1
+credit.Text = "Script created by kairoX"
+credit.Font = Enum.Font.GothamBold
+credit.TextScaled = true
+credit.TextColor3 = Color3.new(1,1,1)
+credit.Parent = pages["Credits"]
+
+-- discord link (not editable)
+local discordBox = Instance.new("TextLabel")
+discordBox.Size = UDim2.new(0.7,0,0,35)
+discordBox.Position = UDim2.new(0.1,0,0.4,0)
+discordBox.Text = "https://discord.gg/trgH2Z5Vu"
+discordBox.Font = Enum.Font.Gotham
+discordBox.TextSize = 14
+discordBox.BackgroundColor3 = Color3.fromRGB(40,40,40)
+discordBox.TextColor3 = Color3.new(1,1,1)
+discordBox.Parent = pages["Discord"]
+Instance.new("UICorner",discordBox)
+
+-- copy button
+local copy = Instance.new("TextButton")
+copy.Size = UDim2.new(0,35,0,35)
+copy.Position = UDim2.new(0.82,0,0.4,0)
+copy.Text = "X"
+copy.Font = Enum.Font.GothamBold
+copy.TextSize = 16
+copy.BackgroundColor3 = Color3.fromRGB(255,70,70)
+copy.TextColor3 = Color3.new(1,1,1)
+copy.Parent = pages["Discord"]
+Instance.new("UICorner",copy)
+
+copy.MouseButton1Click:Connect(function()
+	if setclipboard then
+		setclipboard("https://discord.gg/trgH2Z5Vu")
+	end
+end)
+
+-- open button
+local toggleUI = Instance.new("TextButton")
+toggleUI.Size = UDim2.new(0,140,0,40)
+toggleUI.Position = UDim2.new(0,20,1,-60)
+toggleUI.Text = "Rivals kairoX"
+toggleUI.BackgroundColor3 = Color3.fromRGB(140,80,255)
+toggleUI.TextColor3 = Color3.new(1,1,1)
+toggleUI.Font = Enum.Font.GothamBold
+toggleUI.Parent = gui
+Instance.new("UICorner",toggleUI)
+
+toggleUI.MouseButton1Click:Connect(function()
+	main.Visible = not main.Visible
+end)
+
+task.wait(1)
+notify("Welcome to kairoX scripts")
+
+task.wait(1)
+notify("Join our discord if it's not working")
